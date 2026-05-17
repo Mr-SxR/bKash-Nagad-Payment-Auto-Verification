@@ -167,7 +167,7 @@ Looking for something specific? I take custom orders.
 - 🆕 **New platform support** — Add support for other MFS providers
 - 🖥️ **Server-side development** — Complete backend for payment processing
 
-> Reach out on Telegram → [https://t.me/sifathub](https://t.me/sifathub)
+Reach out on Telegram → [![Telegram](https://img.shields.io/badge/Telegram-@sifathub-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/sifathub)
 
 ---
 
