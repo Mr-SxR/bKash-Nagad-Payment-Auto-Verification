@@ -1,105 +1,68 @@
-# 📡 API Reference
+# PayTrace Webhook API Reference
 
-## Endpoint
+Download the free **PayTrace** Android app from our official **[PayTrace Repository](https://github.com/Mr-SxR/PayTrace)** ([Direct APK Download](https://github.com/Mr-SxR/PayTrace/releases/latest/download/PayTrace.apk)).
 
-Your server receives payment data at any HTTP endpoint you configure in **Settings**.
+## 1. Endpoint
 
-Any valid URL works:
+PayTrace forwards parsed payment SMS data to your server over `HTTP POST` with a JSON body (`https://` or `http://`).
 
-```
+```text
 https://your-domain.com/api/payment
+https://yourstore.com/paytrace-webhook.php
 http://192.168.1.100:3000/api/payment
-http://vps-ip:8080/webhook
 ```
 
-**Method:** `POST` (recommended) or `GET`
+## 2. Headers
 
----
+| Header | Sent | Value |
+| :--- | :---: | :--- |
+| `Content-Type` | Always | `application/json; charset=utf-8` |
+| `Authorization` | Always | Your configured Secret Key |
+| `X-Timestamp` | Optional | Unix timestamp (ms) when HMAC-SHA256 is enabled |
+| `X-Signature` | Optional | Hex `HMAC-SHA256(secretKey, timestamp + "." + rawJsonBody)` |
 
-## Headers
-
-| Header | Value |
-|--------|-------|
-| `Authorization` | Your secret key |
-| `Content-Type` | `application/json` |
-
----
-
-## Payload
+## 3. JSON Payload
 
 ```json
 {
-    "platform": "BKASH",
-    "trx_id": "BIK7A8G9XZ",
-    "amount": 500.00,
-    "sender": "01712345678",
-    "fee": 5.00,
-    "balance": 12450.33,
-    "datetime": "01/01/2025 12:00:00",
-    "raw_message": "You have received Tk 500.00 from 01712345678...",
-    "timestamp": 1704067200000
+  "platform": "BKASH",
+  "event_type": "RECEIVED",
+  "trx_id": "CKO3HQL8HJ",
+  "amount": 500.0,
+  "sender": "01712345678",
+  "fee": 0.0,
+  "balance": 1250.5,
+  "datetime": "24/11/2025 21:31",
+  "extra_fields": {
+    "ref": "INV-1042"
+  },
+  "raw_message": "You have received Tk 500.00 from 01712345678...",
+  "timestamp": 1732464660000
 }
 ```
 
 | Field | Type | Description |
-|-------|------|-------------|
-| `platform` | String | `BKASH` / `NAGAD` / `ROCKET` / `UPAY` |
-| `trx_id` | String | Transaction ID from SMS |
-| `amount` | Number | Amount in BDT |
-| `sender` | String | Sender phone number |
-| `fee` | Number | Transaction fee |
-| `balance` | Number | Balance after transaction |
-| `datetime` | String | Date & time from SMS (empty for uPay) |
-| `raw_message` | String | Full original SMS text |
-| `timestamp` | Number | Unix timestamp (ms), device receive time |
+| :--- | :---: | :--- |
+| `platform` | `String` | `BKASH`, `NAGAD`, `ROCKET`, `UPAY`, or any custom platform slug |
+| `event_type` | `String` | `RECEIVED`, `CASH_IN`, `CASH_OUT`, `PAYMENT`, `RAW`, or custom |
+| `trx_id` | `String` | Transaction ID from SMS |
+| `amount` | `Number` | Parsed transaction amount |
+| `sender` | `String` | Sender phone or account number |
+| `fee` | `Number` | Transaction fee |
+| `balance` | `Number` | Wallet balance after transaction |
+| `datetime` | `String` | Date and time extracted from SMS |
+| `extra_fields` | `Object` | Custom rule fields (omitted when empty) |
+| `raw_message` | `String` | Original SMS body |
+| `timestamp` | `Number` | Unix timestamp in milliseconds |
 
-> 💡 All fields are individually toggleable from the app's **Settings** screen.
+All fields can be individually toggled from **Settings > Payload fields**.
 
----
+## 4. Expected Response
 
-## GET Method
-
-When using GET, the same fields are sent as query parameters:
-
-```
-https://your-domain.com/api/payment?platform=BKASH&trx_id=BIK7A8G9XZ&amount=500.00&sender=01712345678&fee=5.00&balance=12450.33&datetime=01/01/2025+12:00:00&timestamp=1704067200000
-```
-
-> 💡 POST is recommended.
-
----
-
-## Response
-
-**Success:**
+Your endpoint must return HTTP `2xx` with valid JSON containing `"success": true`:
 
 ```json
 { "success": true, "message": "Payment received" }
 ```
 
-**Failure:**
-
-```json
-{ "success": false, "message": "reason" }
-```
-
-> ⚠️ Both conditions required to mark as **SENT**: HTTP `2xx` status **and** `"success": true` in body.
-
----
-
-## Retry
-
-| Setting | Default |
-|---------|-------|
-| Max retries | 3 |
-| Retry interval | 15 min |
-
-Failed → auto-retry at interval → max reached → **FAILED**
-
-Manual retry available from the Logs screen. Retry resumes after device reboot.
-
----
-
-> 📂 Server examples → [examples/](../examples/)
-
-> 📖 Setup guide → [server-setup.md](server-setup.md)
+If HTTP status is non-2xx or `"success"` is not `true`, PayTrace keeps the payment queued and retries automatically when internet connectivity is available.

@@ -1,83 +1,39 @@
-# ⚙️ Server Setup
+# Server Setup Guide
 
-PayTrace SxR sends payment data to **your** server. You need a simple HTTP endpoint that:
+Download the free **PayTrace** Android app from **[github.com/Mr-SxR/PayTrace](https://github.com/Mr-SxR/PayTrace)** ([Direct Download PayTrace.apk](https://github.com/Mr-SxR/PayTrace/releases/latest/download/PayTrace.apk)).
 
-1. Accepts payment data
-2. Validates the auth key
-3. Processes the data
-4. Returns `{ "success": true }`
+Your backend needs one `POST` endpoint that:
+1. Checks the `Authorization` header (and optional `X-Signature` HMAC-SHA256 header).
+2. Ignores `platform === "TEST"` connection probes.
+3. Checks `trx_id` for duplicates and verifies the pending order in your database.
+4. Responds with HTTP `200` and `{ "success": true }`.
 
----
+## Quick Start Examples
 
-## Quick Start
-
-**Node.js:**
+**Node.js (Express):**
 
 ```bash
 npm install express
-node server-node.js
+node examples/server-node.js
 ```
 
-**Python:**
+**Python (Flask):**
 
 ```bash
 pip install flask
-python server-python.py
+python examples/server-python.py
 ```
 
 **PHP:**
 
 ```bash
-php server-php.php
+php -S 0.0.0.0:3000 examples/server-php.php
 ```
 
-> 📂 Example servers → [examples/](../examples/)
+## App Configuration Steps
 
----
-
-## Auth Verification
-
-Every request includes an `Authorization` header. Validate it on your server:
-
-```javascript
-if (req.headers['authorization'] !== 'YOUR_SECRET_KEY') {
-    return res.status(401).json({ success: false, message: 'Unauthorized' });
-}
-```
-
-> 📂 Full examples in Node.js, Python & PHP → [examples/](../examples/)
-
----
-
-## Response
-
-```json
-{ "success": true, "message": "Payment received" }
-```
-
-> ⚠️ App checks **both** HTTP `2xx` **and** `"success": true` to mark as sent.
-
----
-
-## App Configuration
-
-1. Settings → **Server URL**
-2. Settings → **Secret Key**
-3. Settings → **API Method** (POST recommended)
-4. Select data fields to send
-5. **Test Connection** → verify
-6. **Save**
-
----
-
-## Tips
-
-- Use HTTPS in production
-- Check `trx_id` for duplicates on your server
-- Log incoming requests for debugging
-- Store `raw_message` for manual verification if needed
-- Keep your secret key long and random, never share it publicly
-
----
-
-> 📖 API reference → [api-reference.md](api-reference.md)
+1. Install **PayTrace** on your Android 8.0+ phone.
+2. Open **Settings** and enter your **POST API URL** and **Secret Key**.
+3. (Optional) Enable **HMAC-SHA256 signature** if your server verifies `X-Signature`.
+4. Tap **Test connection** to confirm your server responds with `{ "success": true }`.
+5. Tap **Save settings**, then enable monitoring from the **Home** screen.

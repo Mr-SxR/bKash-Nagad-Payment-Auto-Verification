@@ -1,192 +1,177 @@
-![PayTrace SxR — Automatic Payment SMS Detection & Forwarding for bKash, Nagad, Rocket, uPay](assets/banner.png)
+<div align="center">
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" />
-  <img src="https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" />
-  <img src="https://img.shields.io/badge/Jetpack_Compose-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white" />
-  <img src="https://img.shields.io/badge/Min_SDK-Android_8.0+-34A853?style=for-the-badge&logo=android&logoColor=white" />
-</p>
+  <h1>bKash, Nagad, Rocket & uPay Automatic Payment Verification</h1>
 
-# PayTrace SxR
+  <p>
+    <strong>Auto-verify bKash, Nagad, Rocket, uPay, and local bank payments on your website or server without an official merchant API.</strong><br>
+    Powered by <strong><a href="https://github.com/Mr-SxR/PayTrace">PayTrace</a></strong>, our free Android SMS-to-Webhook payment verification gateway.
+  </p>
 
-## 📌 About
+  <p>
+    <a href="https://github.com/Mr-SxR/PayTrace/releases/latest/download/PayTrace.apk">
+      <img src="https://img.shields.io/badge/⬇_Download_Free_APK-PayTrace.apk-16a34a?style=for-the-badge&logo=android&logoColor=white" alt="Download PayTrace APK" />
+    </a>
+    <a href="https://github.com/Mr-SxR/PayTrace">
+      <img src="https://img.shields.io/badge/Main_Repository-Mr--SxR%2FPayTrace-0284c7?style=for-the-badge&logo=github&logoColor=white" alt="Official PayTrace Repository" />
+    </a>
+    <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android 8.0+" />
+    <img src="https://img.shields.io/badge/Price-100%25_Free-7F52FF?style=for-the-badge" alt="100% Free" />
+  </p>
 
-**PayTrace SxR** is a native Android application developed under the **[Mr-SxR](https://github.com/Mr-SxR)** brand. It automatically detects incoming payment SMS from **bKash**, **Nagad**, **Rocket** & **uPay**, parses the transaction details (amount, sender, TrxID, fee, balance) and forwards them to your server in real-time via API, enabling **automatic payment verification** without any manual work.
-
-Whether you're running an e-commerce store, freelance business, or building a custom payment gateway in Bangladesh, PayTrace SxR handles the mobile payment detection and server communication so you can **verify payments instantly**.
-
-> 🔧 Built with **Kotlin & Jetpack Compose**. Runs as a foreground service, no root required, supports Android 8.0+.
+</div>
 
 ---
 
-## 🚀 Features
+> [!IMPORTANT]
+> **Download the Official PayTrace App:** All app releases, international rule packs, and latest updates are hosted in our main **[PayTrace Repository](https://github.com/Mr-SxR/PayTrace)**.
+> - **Main Project Page:** **[github.com/Mr-SxR/PayTrace](https://github.com/Mr-SxR/PayTrace)**
+> - **One-Click Direct APK Download:** **[Download PayTrace.apk (Free)](https://github.com/Mr-SxR/PayTrace/releases/latest/download/PayTrace.apk)**
+
+---
+
+## 📌 Overview
+
+Getting an official **bKash** or **Nagad** merchant API in Bangladesh often requires corporate documents, trade licenses, and long approval times. Small e-commerce websites, WooCommerce stores, WHMCS hosting panels, ISP billing systems, digital product shops, and freelancers need a dependable way to verify customer payments automatically using standard personal or agent accounts.
+
+**PayTrace** is a free Android application that detects incoming payment confirmation SMS from **bKash**, **Nagad**, **Rocket**, **uPay** (plus any custom bank or wallet you add), extracts the exact transaction details (`amount`, `trx_id`, `sender`, `fee`, `balance`, `datetime`, and reference fields), and sends an instant `HTTP POST` JSON webhook straight to your server.
+
+---
+
+## 📥 Direct Download & 60-Second Setup
+
+<div align="center">
+
+[![Direct Download PayTrace.apk](https://img.shields.io/badge/⬇_Direct_Download-PayTrace.apk_(Android_8.0+)-15803d?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Mr-SxR/PayTrace/releases/latest/download/PayTrace.apk)
+[![Visit Official PayTrace Repository](https://img.shields.io/badge/Official_PayTrace_Repo-github.com%2FMr--SxR%2FPayTrace-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Mr-SxR/PayTrace)
+
+</div>
+
+1. Download and install **`PayTrace.apk`** on the Android phone (Android 8.0 or newer) holding your payment SIM card.
+2. Grant **SMS**, **Notification**, and **Ignore Battery Optimization** permissions when prompted.
+3. Open **Settings**, enter your server's **POST API URL** and **Secret Key**, tap **Test connection**, and save.
+4. Tap the power button on the **Home** tab to start 24/7 automatic payment forwarding.
+
+---
+
+## ⚙️ How It Works
+
+```text
+Customer sends money via bKash / Nagad / Rocket / uPay
+        |
+        v
+Payment confirmation SMS arrives on your Android phone
+        |
+        v
+PayTrace verifies the exact Sender ID & extracts TrxID, amount, sender, fee, balance
+        |
+        v
+PayTrace sends an instant HTTP POST JSON request to your server webhook
+        |
+        v
+Your server matches the TrxID & replies { "success": true } to confirm the order
+```
+
+---
+
+## 🚀 Key Features
 
 | Feature | Description |
-|---------|-------------|
-| 📱 **4 Platforms** | bKash, Nagad, Rocket & uPay (individually toggleable) |
-| ⚡ **Real-time Detection** | Captures payment SMS instantly via BroadcastReceiver |
-| 🔄 **Auto-forwarding** | Parsed transaction data sent to your server immediately |
-| 🔁 **Smart Retry** | Configurable retry count & interval for failed requests |
-| 🔍 **Duplicate Detection** | Same transaction won't be processed twice |
-| 📊 **Live Dashboard** | Today's total, sent & failed counts at a glance |
-| 📋 **Log Viewer** | Filter by status & platform, manual retry & mark success |
-| ⚙️ **Flexible API** | POST & GET support with selective data fields |
-| 🔐 **Auth Header** | Secure your endpoint with a secret key |
-| 🔔 **Background Service** | Foreground service, survives app close |
-| 🔄 **Auto Boot** | Resumes monitoring after device restart |
-| 🧪 **Test Connection** | Verify server setup with randomized test data |
-
-## 📸 Screenshots
-
-<p align="center">
-  <img src="assets/dashboard.png" width="250" />
-  <img src="assets/logs.png" width="250" />
-  <img src="assets/settings.png" width="250" />
-</p>
+| :--- | :--- |
+| **Preloaded Bangladesh Wallets** | Built-in SMS templates for **bKash**, **Nagad**, **Rocket** (`16216`), and **uPay** |
+| **Unlimited Custom Platforms** | Easily add DBBL, City Bank, BRAC Bank, Islami Bank, Cash In, Cash Out, or international wallets |
+| **Anti-Spoofing Sender Check** | Exact case-insensitive Sender ID verification blocks fake payment SMS sent from normal numbers |
+| **AES-256 Local Encryption** | Encrypts your webhook URL, secret key, and saved payment logs on the device |
+| **Optional HMAC-SHA256 Signing** | Adds `X-Timestamp` and `X-Signature` headers for cryptographic webhook verification |
+| **Offline Queue & Smart Retry** | Automatically queues payments when internet drops and forwards them as soon as data reconnects |
+| **Duplicate Protection** | Blocks duplicate carrier SMS deliveries so the same TrxID is never forwarded twice |
+| **Shareable JSON Rule Packs** | Import and export custom platform rules via `.json` files or clipboard |
 
 ---
 
-## ▶️ How It Works
+## 🛠️ Preloaded MFS Platforms
 
-```
-Payment SMS Received (bKash / Nagad / Rocket / uPay)
-    ↓
-Parsed → amount, sender, trxId, fee, balance
-    ↓
-Forwarded to your server (POST / GET)
-    ↓
-Server responds → { success: true }
-    ↓
-Status: SENT ✓ or auto-retry on failure
-```
+| Platform | Verified SMS Sender ID | Extracted Fields |
+| :--- | :---: | :--- |
+| **bKash** | `bKash` | `amount`, `sender`, `trx_id`, `fee`, `balance`, `datetime` |
+| **Nagad** | `NAGAD` | `amount`, `sender`, `trx_id`, `balance`, `datetime` |
+| **Rocket** | `16216` | `amount`, `sender`, `trx_id`, `fee`, `balance`, `datetime` |
+| **uPay** | `upay` | `amount`, `sender`, `trx_id`, `fee`, `balance`, `datetime` |
+
+Need to add more services like `Cash In`, `Merchant Payment`, or local bank SMS alerts? Open the **Platforms** tab in [PayTrace](https://github.com/Mr-SxR/PayTrace) and add a custom rule in seconds using plain `{amount}` and `{trx_id}` placeholders.
 
 ---
 
-## 🛠️ Supported Platforms
+## 📡 Webhook Payload Format (`HTTP POST`)
 
-| Platform | SMS Sender ID | Parsed Fields |
-|----------|---------------|---------------|
-| **bKash** | `bKash` | Amount, Sender, TrxID, Fee, Balance, DateTime |
-| **Nagad** | `NAGAD` | Amount, Sender, TrxID, Fee, Balance, DateTime |
-| **Rocket** | `16216` | Amount, Sender, TrxID, Fee, Balance, DateTime |
-| **uPay** | `upay` | Amount, Sender, TrxID, Fee, Balance |
-
-> Each platform can be toggled individually from the Dashboard.
-
----
-
-## 📡 API Format
-
-Your server URL can be any valid endpoint: domain, IP address, localhost, etc.
-
-```
-https://your-domain.com/api/payment
-http://192.168.1.100:3000/api/payment
-http://vps-ip:8080/webhook
-```
+PayTrace dispatches an `HTTP POST` JSON body to your endpoint (`https://` or `http://`) with `Authorization: <your-secret-key>`:
 
 ```json
 {
-    "platform": "BKASH",
-    "trx_id": "BIK7A8G9XZ",
-    "amount": 500.00,
-    "sender": "01712345678",
-    "fee": 5.00,
-    "balance": 12450.33,
-    "datetime": "01/01/2025 12:00:00",
-    "raw_message": "You have received Tk 500.00 from 01712345678...",
-    "timestamp": 1704067200000
+  "platform": "BKASH",
+  "event_type": "RECEIVED",
+  "trx_id": "CKO3HQL8HJ",
+  "amount": 500.0,
+  "sender": "01712345678",
+  "fee": 0.0,
+  "balance": 1250.5,
+  "datetime": "24/11/2025 21:31",
+  "raw_message": "You have received Tk 500.00 from 01712345678...",
+  "timestamp": 1732464660000
 }
 ```
 
-**Response:**
+**Expected Server Response (HTTP 200):**
 
 ```json
-{ "success": true, "message": "Payment received" }
+{
+  "success": true,
+  "message": "Payment received"
+}
 ```
 
-**Header:** `Authorization: your-secret-key`
-
-> 📖 Full API docs → [docs/api-reference.md](docs/api-reference.md) · 📂 Examples → [examples/](examples/)
-
----
-
-## ⚙️ Server Setup
-
-Your server needs a simple HTTP endpoint to receive payment data.
-
-> 📖 Setup guide → [docs/server-setup.md](docs/server-setup.md)
-
-> 📂 Example servers → [examples/](examples/)
+- Full API Reference: [`docs/api-reference.md`](docs/api-reference.md)
+- Server Setup Guide: [`docs/server-setup.md`](docs/server-setup.md)
+- Ready-to-use Backend Scripts (Node.js, Python, PHP): [`examples/`](examples/)
 
 ---
 
-## ✨ Why PayTrace SxR?
+## 🎯 Popular Use Cases in Bangladesh
 
-- **Zero manual checking** — No more watching your phone for payment SMS
-- **Instant verification** — Payments are detected & forwarded within seconds
-- **Accurate parsing** — Regex-based extraction, no AI hallucination, no wrong data
-- **Works 24/7** — Foreground service runs even when app is closed or phone restarts
-- **No root needed** — Works on any standard Android 8.0+ device
-- **Your server, your data** — Full control over where payment data goes
-- **Battle-tested** — Built for real production use, not a demo project
+- **WooCommerce & Custom E-Commerce Checkout:** Auto-verify bKash and Nagad `TrxID` submissions without manual phone checking.
+- **WHMCS, Web Hosting & ISP Billing:** Instant 24/7 invoice confirmation and bandwidth/account activation.
+- **Telegram Bots & Automated Top-Up Panels:** Credit customer balances automatically on payment receipt.
+- **SaaS Subscriptions & Digital Products:** Deliver courses, software licenses, or memberships within seconds.
 
 ---
 
-## 🎯 Use Cases
+## 💼 Custom Development & Contact
 
-- **E-commerce payment verification** — Auto-verify bKash/Nagad payments on your online store
-- **Freelancer payment tracking** — Know instantly when clients pay via mobile banking
-- **Business transaction monitoring** — Real-time dashboard for all incoming payments
-- **Custom payment gateway** — Build your own bKash/Nagad payment gateway without official API
-- **Subscription & SaaS billing** — Automate subscription activation on payment receipt
-- **POS integration** — Connect mobile payments to your point-of-sale system
+Need a custom mobile app, automated bot, payment verification backend, or complete web platform built for your business? I am available for custom development projects:
 
----
+- 📱 **Mobile & Custom App Development:** Native Android applications, white-label payment & fintech apps, custom business tools, and mobile utilities.
+- 🤖 **Telegram Bots & Smart Chatbots:** Automated payment & subscription Telegram bots, AI chatbots, Discord/WhatsApp bots, and customer workflow bots.
+- 🐍 **Python Scripts & Workflow Automation:** Custom Python automation tools, web & mobile automation, data scrapers, and API pipelines.
+- 🌐 **Backend APIs, Payment Gateways & Websites:** Complete bKash/Nagad verification backends, WooCommerce/WHMCS integrations, SaaS dashboards, and full-stack websites.
 
-## 🛠️ Tech Stack
-
-| Component | Technology |
-|-----------|------------|
-| **Language** | Kotlin |
-| **UI** | Jetpack Compose (Material 3) |
-| **Database** | Room (SQLite) |
-| **Networking** | Retrofit |
-| **Background** | Foreground Service + WorkManager |
-| **Architecture** | MVVM + Repository Pattern |
-| **Min SDK** | Android 8.0 (API 26) |
-
----
-
-##  Need Custom Work?
-
-Looking for something specific? I take custom orders.
-
-- 🔧 **Custom API integration** — Tailored endpoint format for your existing backend
-- 🏷️ **White-label solution** — Your brand, your app name, your icon
-- 🆕 **New platform support** — Add support for other MFS providers
-- 🖥️ **Server-side development** — Complete backend for payment processing
-
-Reach out on Telegram → [![Telegram](https://img.shields.io/badge/Telegram-@sifathub-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/sifathub)
-
----
-
-## 📬 Contact
+Reach out directly:
 
 <p align="center">
-
-[![Telegram](https://img.shields.io/badge/Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/sifathub)
-[![Facebook](https://img.shields.io/badge/Facebook-1877F2?style=for-the-badge&logo=facebook&logoColor=white)](https://www.facebook.com/sifathub)
-[![WhatsApp](https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/+8801858094178)
-
+  <a href="https://t.me/sifathub">
+    <img src="https://img.shields.io/badge/Telegram-@sifathub-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram @sifathub" />
+  </a>
+  <a href="https://wa.me/+8801858094178">
+    <img src="https://img.shields.io/badge/WhatsApp-+8801858094178-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp" />
+  </a>
+  <a href="https://www.facebook.com/sifathub">
+    <img src="https://img.shields.io/badge/Facebook-sifathub-1877F2?style=for-the-badge&logo=facebook&logoColor=white" alt="Facebook sifathub" />
+  </a>
+  <a href="https://github.com/Mr-SxR">
+    <img src="https://img.shields.io/badge/GitHub-Mr--SxR-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Mr-SxR" />
+  </a>
 </p>
-
-> **Need this for your project?** Feel free to reach out for any custom requirements.
 
 ---
 
 <div align="center">
-
-*Developed by **[Mr-SxR](https://github.com/Mr-SxR)** — Speciality & Reliability*
-
+  <sub>Developed by <a href="https://github.com/Mr-SxR"><strong>Masudur Rahman Sifat (Mr-SxR)</strong></a> • Official App Repository: <a href="https://github.com/Mr-SxR/PayTrace"><strong>github.com/Mr-SxR/PayTrace</strong></a></sub>
 </div>
